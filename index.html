@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحله البحث عن الكنز يا توتا يا قمر 💗</title>
+    <style>
+        /* --- التصميم (CSS) --- */
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-purple: #a18cd1;
+            --bg-gradient: linear-gradient(120deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid white;
+        }
+
+        .hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9) translateY(20px);
+        }
+
+        h1 { color: #d81b60; margin-bottom: 20px; font-size: 24px; }
+        p { color: #555; line-height: 1.6; font-size: 17px; }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 2px solid #ffe1e9;
+            border-radius: 15px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--primary-pink); box-shadow: 0 0 10px rgba(255,133,161,0.2); }
+
+        button {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            background: #e91e63;
+        }
+
+        /* رسالة النجاح النهائية */
+        #treasure-content {
+            white-space: pre-line;
+            color: #d81b60;
+            font-weight: bold;
+        }
+
+        .playlist-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8e24aa;
+            text-decoration: none;
+            border-bottom: 2px dashed #8e24aa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="screen-start" class="card">
+            <h1>😘🫂 اهلا و سهلا يا مزه</h1>
+            <p>ده موقع نونو مش من مقامك كده وتعالي نبدا يلا يا مولاتي 👑💗</p>
+            <button onclick="showScreen('screen-q1')">بدء المغامرة ✨</button>
+        </div>
+
+        <div id="screen-q1" class="card hidden">
+            <h1>اللغز الأول 🧩</h1>
+            <p>اول مره شوفتك فيها كان يوم ايه من ايام ربنا يا حبيبي ؟</p>
+            <input type="text" id="ans1" placeholder="اكتبي اليوم هنا...">
+            <button onclick="checkAnswer(1, 'الجمعه')">تأكيد الإجابة</button>
+        </div>
+
+        <div id="screen-q2" class="card hidden">
+            <h1>اللغز الثاني 📅</h1>
+            <p>اكتر دلع مش عايزاني ابطل اقولهولك ايه هو يا حبيبت بابا 😉😂</p>
+            <input type="text" id="ans2" placeholder="اكتبي بصوابعك العثل هنا يا عمري">
+            <button onclick="checkAnswer(2, 'حبيبت بابا')">تأكيد الإجابة</button>
+        </div>
+
+        <div id="screen-lock" class="card hidden">
+            <h1>المرحلة الأخيرة 🔒</h1>
+            <p>قولي رقم اليوم اللي بدا منه اجمل قصه حب يا عمري 🫂💗</p>
+            <input type="text" id="final-text" placeholder="انا بعشق تراب رجليكي يا روحي">
+            <button onclick="checkAnswer(3, '2')">تأكيد الإجابة</button>
+        </div>
+            
+        <div id="screen-treasure" class="card hidden">
+            <h1>بنوتي روح قلب بابا 😘👧💗</h1>
+            <div id="treasure-content">
+                أنتي اجمل حاجه حصلت في الدنيا كلها يا روح قلبي ... 
+                لو جايه لسه من اللينك الاولاني 
+                ف هتكوني عارفه انا بحبك ازاي يا حته مني يا روح قلبي يا قمر انتي
+                مش بحب تكوني خايفه من حاجه يا اعظم انتصاراتي
+                عايز الوقت يعدي بسرعه يا نن عين قلبي يا مزه عشان تعرفي اني بجد بحبك 
+                و هتجوزك يا حب عمري اللي فات و اللي جاي يا ست البنات 👑🫂💗
+            </div>
+            
+    </div>
+
+    <script>
+        /* --- المنطق البرمجي (JavaScript) --- */
+
+        // التنقل بين الشاشات
+        function showScreen(screenId) {
+            // إخفاء كل الكروت
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.add('hidden');
+                card.style.display = 'none';
+            });
+            // إظهار الكرت المطلوب
+            const activeCard = document.getElementById(screenId);
+            activeCard.style.display = 'block';
+            setTimeout(() => {
+                activeCard.classList.remove('hidden');
+            }, 50);
+        }
+
+       function checkAnswer(step, correctAnswer) {
+    // تحديد الـ ID بناءً على الخطوة
+    let inputId;
+    if (step === 1) inputId = 'ans1';
+    else if (step === 2) inputId = 'ans2';
+    else if (step === 3) inputId = 'final-text';
+
+    // جلب القيمة اللي كتبتها
+    const userInp = document.getElementById(inputId).value.trim();
+
+    if (userInp === correctAnswer) {
+        if (step === 1) showScreen('screen-q2');
+        else if (step === 2) showScreen('screen-lock');
+        else if (step === 3) showScreen('screen-treasure');
+    } else {
+        // رسالتك الجميلة في حالة الخطأ
+        alert("فكري تاني شغلي الجمجمة يا روح قلبي او تعالي اغششك يا مزه 😉❤️");
+    }
+}
+        
+    </script>
+</body>
+</html>
